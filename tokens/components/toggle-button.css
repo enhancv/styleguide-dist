@@ -1,0 +1,19 @@
+/**
+ * Do not edit directly, this file was auto-generated
+ * by tokens/build.mjs from tokens/input/components/toggle-button/.
+ *
+ * Imported by the toggle-button component — not part of index.css.
+ */
+
+@layer components {
+[data-toggle-button-color="default"] {
+  --toggle-button-track: var(--background-subtle-alpha-60);
+  --toggle-button-selected: var(--background-neutral-solid);
+  --toggle-button-hover: var(--background-neutral-alpha-50);
+  --toggle-button-pressed: var(--background-neutral-alpha-80);
+  --toggle-button-text: var(--text-secondary);
+  --toggle-button-text-selected: var(--text-primary);
+  --toggle-button-text-disabled: var(--text-disabled);
+  --toggle-button-focus-ring: var(--icon-tertiary);
+}
+}

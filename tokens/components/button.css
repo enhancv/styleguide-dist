@@ -11,7 +11,7 @@
   --button-text: var(--text-inverse);
   --button-focus: var(--button-awake-focus);
   --button-focus-ring: var(--button-awake-focus-ring);
-  --button-disabled: var(--button-awake-disabled);
+  --button-disabled: var(--border-strong);
   --button-hover: var(--button-awake-hover);
   --button-pressed: var(--button-awake-pressed);
 }
@@ -21,7 +21,7 @@
   --button-text: var(--text-inverse);
   --button-focus: var(--button-brand-focus);
   --button-focus-ring: var(--button-brand-focus-ring);
-  --button-disabled: var(--button-brand-disabled);
+  --button-disabled: var(--border-strong);
   --button-hover: var(--button-brand-hover);
   --button-pressed: var(--button-brand-pressed);
 }
@@ -31,19 +31,19 @@
   --button-text: var(--text-inverse);
   --button-focus: var(--button-danger-focus);
   --button-focus-ring: var(--button-danger-focus-ring);
-  --button-disabled: var(--button-danger-disabled);
+  --button-disabled: var(--border-strong);
   --button-hover: var(--button-danger-hover);
   --button-pressed: var(--button-danger-pressed);
 }
 
 [data-button-color="neutral"] {
-  --button-default: var(--button-neutral);
+  --button-default: var(--border-neutral);
   --button-text: var(--text-inverse);
-  --button-focus: var(--button-neutral-focus);
-  --button-focus-ring: var(--button-neutral-focus-ring);
-  --button-disabled: var(--button-neutral-disabled);
-  --button-hover: var(--button-neutral-hover);
-  --button-pressed: var(--button-neutral-pressed);
+  --button-focus: var(--border-neutral);
+  --button-focus-ring: var(--icon-tertiary);
+  --button-disabled: var(--border-strong);
+  --button-hover: var(--background-inverse-subtle);
+  --button-pressed: var(--background-highlight-inverse);
 }
 
 [data-button-color="subtle"] {
@@ -51,7 +51,7 @@
   --button-text: var(--text-primary);
   --button-focus: var(--button-subtle-focus);
   --button-focus-ring: var(--button-subtle-focus-ring);
-  --button-disabled: var(--button-subtle-disabled);
+  --button-disabled: var(--border-strong);
   --button-hover: var(--button-subtle-hover);
   --button-pressed: var(--button-subtle-pressed);
 }

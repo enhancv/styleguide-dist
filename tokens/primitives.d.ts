@@ -110,6 +110,7 @@ export declare const color: {
     readonly neutral: {
         readonly white: "var(--primitives-neutral-white)";
         readonly black: "var(--primitives-neutral-black)";
+        readonly transparent: "var(--primitives-neutral-transparent)";
     };
     readonly overlay: {
         readonly black8: "var(--primitives-overlay-black-8)";
@@ -208,6 +209,15 @@ export declare const color: {
         readonly 800: "var(--primitives-cyan-800)";
         readonly 900: "var(--primitives-cyan-900)";
         readonly 950: "var(--primitives-cyan-950)";
+    };
+    readonly shadow: {
+        readonly 3: "var(--primitives-shadow-3)";
+        readonly 4: "var(--primitives-shadow-4)";
+        readonly 6: "var(--primitives-shadow-6)";
+        readonly 8: "var(--primitives-shadow-8)";
+        readonly 10: "var(--primitives-shadow-10)";
+        readonly 18: "var(--primitives-shadow-18)";
+        readonly 20: "var(--primitives-shadow-20)";
     };
 };
 export declare const layout: {

@@ -1,4 +1,5 @@
 import "../../tokens/components/card.css";
+import "../../tokens/components/card-breakpoint.css";
 import type { PolymorphicComponent, PolymorphicProps } from "../../types/polymorphic";
 /** The Figma Style axis (`style` is React's CSS prop). */
 export type CardVariant = "outlined" | "elevated" | "ghost";

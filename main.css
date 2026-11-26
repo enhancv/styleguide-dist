@@ -294,6 +294,7 @@
   --primitives-red-950: #4e0318;
   --primitives-neutral-white: #ffffff;
   --primitives-neutral-black: #000000;
+  --primitives-neutral-transparent: rgba(0, 0, 0, 0);
   --primitives-overlay-black-8: rgba(0, 0, 0, 0.08);
   --primitives-overlay-black-16: rgba(0, 0, 0, 0.16);
   --primitives-overlay-black-40: rgba(0, 0, 0, 0.4);
@@ -376,6 +377,13 @@
   --primitives-cyan-800: #155e75;
   --primitives-cyan-900: #164e63;
   --primitives-cyan-950: #083344;
+  --primitives-shadow-3: rgba(10, 13, 18, 0.03);
+  --primitives-shadow-4: rgba(10, 13, 18, 0.04);
+  --primitives-shadow-6: rgba(10, 13, 18, 0.06);
+  --primitives-shadow-8: rgba(10, 13, 18, 0.08);
+  --primitives-shadow-10: rgba(10, 13, 18, 0.1);
+  --primitives-shadow-18: rgba(10, 13, 18, 0.18);
+  --primitives-shadow-20: rgba(10, 13, 18, 0.2);
 }
 
 /**
@@ -1085,6 +1093,19 @@
   --chip-grey-solid-pressed: var(--primitives-grey-400);
   --chip-grey-subtle-hover: var(--primitives-grey-200);
   --chip-grey-subtle-pressed: var(--primitives-grey-300);
+  --shadow-sm-01: var(--primitives-shadow-10); /** Shadow/Default/SM · layer 1 — 0 1 3 0 (Dark: transparent) */
+  --shadow-sm-02: var(--primitives-shadow-10); /** Shadow/Default/SM · layer 2 — 0 1 2 -1 (Dark: transparent) */
+  --shadow-md-01: var(--primitives-shadow-10); /** Shadow/Default/MD · layer 1 — 0 4 6 -1 (Dark: transparent) */
+  --shadow-md-02: var(--primitives-shadow-6); /** Shadow/Default/MD · layer 2 — 0 2 4 -2 (Dark: transparent) */
+  --shadow-lg-01: var(--primitives-shadow-8); /** Shadow/Default/LG · layer 1 — 0 12 16 -4 (Dark: transparent) */
+  --shadow-lg-02: var(--primitives-shadow-3); /** Shadow/Default/LG · layer 2 — 0 4 6 -2 (Dark: transparent) */
+  --shadow-lg-03: var(--primitives-shadow-4); /** Shadow/Default/LG · layer 3 — 0 2 2 -1 (Dark: transparent) */
+  --shadow-xl-01: var(--primitives-shadow-8); /** Shadow/Default/XL · layer 1 — 0 20 24 -4 (Dark: transparent) */
+  --shadow-xl-02: var(--primitives-shadow-3); /** Shadow/Default/XL · layer 2 — 0 8 8 -4 (Dark: transparent) */
+  --shadow-xl-03: var(--primitives-shadow-4); /** Shadow/Default/XL · layer 3 — 0 3 3 -1.5 (Dark: transparent) */
+  --shadow-2xl-01: var(--primitives-shadow-18); /** Shadow/Default/2XL · layer 1 — 0 24 48 -12 (Dark: transparent) */
+  --shadow-2xl-02: var(--primitives-shadow-4); /** Shadow/Default/2XL · layer 2 — 0 4 4 -2 (Dark: transparent) */
+  --shadow-edge: var(--primitives-shadow-20); /** Shared hairline edge layer on every Shadow/Default/* step — 0 0 1 0. Defines the top edge on light surfaces. (Dark: transparent) */
 }
 
 /**
@@ -5903,7 +5924,7 @@ i[class^="icon-ui-"]:before, i[class*=" icon-ui-"]:before {
   --button-text: var(--text-inverse);
   --button-focus: var(--button-awake-focus);
   --button-focus-ring: var(--button-awake-focus-ring);
-  --button-disabled: var(--button-awake-disabled);
+  --button-disabled: var(--border-strong);
   --button-hover: var(--button-awake-hover);
   --button-pressed: var(--button-awake-pressed);
 }
@@ -5913,7 +5934,7 @@ i[class^="icon-ui-"]:before, i[class*=" icon-ui-"]:before {
   --button-text: var(--text-inverse);
   --button-focus: var(--button-brand-focus);
   --button-focus-ring: var(--button-brand-focus-ring);
-  --button-disabled: var(--button-brand-disabled);
+  --button-disabled: var(--border-strong);
   --button-hover: var(--button-brand-hover);
   --button-pressed: var(--button-brand-pressed);
 }
@@ -5923,19 +5944,19 @@ i[class^="icon-ui-"]:before, i[class*=" icon-ui-"]:before {
   --button-text: var(--text-inverse);
   --button-focus: var(--button-danger-focus);
   --button-focus-ring: var(--button-danger-focus-ring);
-  --button-disabled: var(--button-danger-disabled);
+  --button-disabled: var(--border-strong);
   --button-hover: var(--button-danger-hover);
   --button-pressed: var(--button-danger-pressed);
 }
 
 [data-button-color="neutral"] {
-  --button-default: var(--button-neutral);
+  --button-default: var(--border-neutral);
   --button-text: var(--text-inverse);
-  --button-focus: var(--button-neutral-focus);
-  --button-focus-ring: var(--button-neutral-focus-ring);
-  --button-disabled: var(--button-neutral-disabled);
-  --button-hover: var(--button-neutral-hover);
-  --button-pressed: var(--button-neutral-pressed);
+  --button-focus: var(--border-neutral);
+  --button-focus-ring: var(--icon-tertiary);
+  --button-disabled: var(--border-strong);
+  --button-hover: var(--background-inverse-subtle);
+  --button-pressed: var(--background-highlight-inverse);
 }
 
 [data-button-color="subtle"] {
@@ -5943,7 +5964,7 @@ i[class^="icon-ui-"]:before, i[class*=" icon-ui-"]:before {
   --button-text: var(--text-primary);
   --button-focus: var(--button-subtle-focus);
   --button-focus-ring: var(--button-subtle-focus-ring);
-  --button-disabled: var(--button-subtle-disabled);
+  --button-disabled: var(--border-strong);
   --button-hover: var(--button-subtle-hover);
   --button-pressed: var(--button-subtle-pressed);
 }
@@ -6118,26 +6139,19 @@ i[class^="icon-ui-"]:before, i[class*=" icon-ui-"]:before {
   }
 
   /* ── Padding ──────────────────────────────────────────────────────────────
-     Figma binds Card Breakpoint variables that alias Semantic spacing per
-     mode. Only Comfortable differs: 16 on Mobile, 24 from the tablet tier up
-     (min-width from primitives/breakpoint/md, the Semantic cascade's
-     threshold — media queries can't read custom properties). */
+     The generated --card-padding-* roles (src/tokens/components/
+     card-breakpoint.css) carry the per-breakpoint values. */
   .Card-module__card--vPign[data-padding="tight"] {
-    padding: var(--spacing-4);
+    padding: var(--card-padding-tight);
   }
   .Card-module__card--vPign[data-padding="compact"] {
-    padding: var(--spacing-8);
+    padding: var(--card-padding-compact);
   }
   .Card-module__card--vPign[data-padding="default"] {
-    padding: var(--spacing-16);
+    padding: var(--card-padding-default);
   }
   .Card-module__card--vPign[data-padding="comfortable"] {
-    padding: var(--spacing-16);
-  }
-  @media (min-width: 769px) {
-    .Card-module__card--vPign[data-padding="comfortable"] {
-      padding: var(--spacing-24);
-    }
+    padding: var(--card-padding-comfortable);
   }
 
   .Card-module__card--vPign[data-border-width="strong"] {
@@ -6206,6 +6220,29 @@ i[class^="icon-ui-"]:before, i[class*=" icon-ui-"]:before {
   --card-focus-ring: var(--icon-tertiary);
   --card-surface: var(--background-neutral-solid);
   --card-border: var(--border-default);
+}
+}
+
+/**
+ * Do not edit directly, this file was auto-generated
+ * by tokens/build.mjs from tokens/input/components/card-breakpoint/.
+ *
+ * Imported by the card component — not part of index.css.
+ */
+
+@layer components {
+:root {
+  --card-padding-tight: var(--spacing-4);
+  --card-padding-compact: var(--spacing-8);
+  --card-padding-default: var(--spacing-16);
+  --card-padding-comfortable: var(--spacing-16);
+}
+
+/* tablet — min-width from primitives/breakpoint/md */
+@media (min-width: 769px) {
+  :root {
+    --card-padding-comfortable: var(--spacing-24);
+  }
 }
 }
 

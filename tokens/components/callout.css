@@ -1,0 +1,44 @@
+/**
+ * Do not edit directly, this file was auto-generated
+ * by tokens/build.mjs from tokens/input/components/callout/.
+ *
+ * Imported by the callout component — not part of index.css.
+ */
+
+@layer components {
+[data-callout-color="accent"] {
+  --callout-surface: var(--background-accent-subtle);
+  --callout-border: var(--border-accent-subtle);
+  --callout-icon: var(--icon-accent);
+}
+
+[data-callout-color="danger"] {
+  --callout-surface: var(--background-danger-subtle);
+  --callout-border: var(--border-danger-subtle);
+  --callout-icon: var(--icon-danger);
+}
+
+[data-callout-color="info"] {
+  --callout-surface: var(--background-info-subtle);
+  --callout-border: var(--background-info-alpha-30);
+  --callout-icon: var(--icon-info);
+}
+
+[data-callout-color="neutral"] {
+  --callout-surface: var(--background-subtle-subtle);
+  --callout-border: var(--border-default);
+  --callout-icon: var(--icon-secondary);
+}
+
+[data-callout-color="success"] {
+  --callout-surface: var(--background-success-subtle);
+  --callout-border: var(--border-success-subtle);
+  --callout-icon: var(--icon-success);
+}
+
+[data-callout-color="warning"] {
+  --callout-surface: var(--background-warning-subtle);
+  --callout-border: var(--border-warning-subtle);
+  --callout-icon: var(--icon-warning);
+}
+}

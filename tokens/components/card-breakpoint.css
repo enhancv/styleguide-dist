@@ -1,0 +1,22 @@
+/**
+ * Do not edit directly, this file was auto-generated
+ * by tokens/build.mjs from tokens/input/components/card-breakpoint/.
+ *
+ * Imported by the card component — not part of index.css.
+ */
+
+@layer components {
+:root {
+  --card-padding-tight: var(--spacing-4);
+  --card-padding-compact: var(--spacing-8);
+  --card-padding-default: var(--spacing-16);
+  --card-padding-comfortable: var(--spacing-16);
+}
+
+/* tablet — min-width from primitives/breakpoint/md */
+@media (min-width: 769px) {
+  :root {
+    --card-padding-comfortable: var(--spacing-24);
+  }
+}
+}

@@ -471,6 +471,21 @@ export declare const icon: {
     readonly disabled: "var(--icon-disabled)";
     readonly reward: "var(--icon-reward)";
 };
+export declare const shadow: {
+    readonly sm01: "var(--shadow-sm-01)";
+    readonly sm02: "var(--shadow-sm-02)";
+    readonly md01: "var(--shadow-md-01)";
+    readonly md02: "var(--shadow-md-02)";
+    readonly lg01: "var(--shadow-lg-01)";
+    readonly lg02: "var(--shadow-lg-02)";
+    readonly lg03: "var(--shadow-lg-03)";
+    readonly xl01: "var(--shadow-xl-01)";
+    readonly xl02: "var(--shadow-xl-02)";
+    readonly xl03: "var(--shadow-xl-03)";
+    readonly "2xl01": "var(--shadow-2xl-01)";
+    readonly "2xl02": "var(--shadow-2xl-02)";
+    readonly edge: "var(--shadow-edge)";
+};
 export declare const text: {
     readonly primary: "var(--text-primary)";
     readonly secondary: "var(--text-secondary)";
@@ -491,5 +506,5 @@ export declare const text: {
 type Leaves<T> = T extends string ? T : {
     [K in keyof T]: Leaves<T[K]>;
 }[keyof T];
-export type ThemeToken = Leaves<typeof background | typeof badge | typeof border | typeof button | typeof chip | typeof icon | typeof text>;
+export type ThemeToken = Leaves<typeof background | typeof badge | typeof border | typeof button | typeof chip | typeof icon | typeof shadow | typeof text>;
 export {};
