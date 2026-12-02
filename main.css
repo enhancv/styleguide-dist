@@ -5852,9 +5852,13 @@ i[class^="icon-ui-"]:before, i[class*=" icon-ui-"]:before {
     color: var(--button-hover);
   }
 
+  /* Figma's Link (App Components 1:765) overrides the ButtonPrimitive label to
+     Medium at every size; buttons stay Semi Bold at LG/MD (#119). Same
+     specificity as the size rules and later, so it wins. */
   .Button-module__button--bJF6M[data-type="link"] {
     padding: 0;
     color: var(--button-default);
+    font-weight: var(--primitives-font-weight-medium);
   }
   /* Underline the label only: a decoration on the button box would be painted
      straight across the icon slots, which `text-decoration: none` on the icon
