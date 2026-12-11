@@ -6690,6 +6690,155 @@ i[class^="icon-ui-"]:before, i[class*=" icon-ui-"]:before {
 }
 
 @layer components {
+  /* What the styleguide classes can't say. Constant layout, spacing and the
+     White fill are utility classes in Callout.tsx (flex, gap-*, p-inline-16,
+     bg-neutral-solid). Utilities sit in a later layer and win over this
+     file, so nothing here repeats a property a class on the same element
+     sets. Everything that differs between Stacked and Inline lives here,
+     because Inline only applies from 640px wide and only a container query
+     can know that. Tone colours are the generated --callout-* roles
+     (src/tokens/components/callout.css). */
+  .Callout-module__callout--RThis {
+    /* Figma's 20 × 20 icon and close slots. Raw until icon-size tokens exist. */
+    --_slot: 20px;
+    /* The SM IconButton is 32 square: centred on its 20 slot it hangs 6 out
+       on every side, into the padding, so its glyph lines up with the
+       title's first line. */
+    --_close-overhang: calc((var(--_slot) - 32px) / 2);
+
+    box-sizing: border-box;
+    border-radius: var(--radius-8);
+    background-color: var(--callout-surface);
+    /* Figma's INSIDE stroke as an inset shadow, never a border, so the
+       padding stays the design's spacing tokens. No elevation: a callout
+       sits in the page. */
+    box-shadow: inset 0 0 0 var(--stroke-default) var(--callout-border);
+  }
+
+  /* Windows High Contrast drops box-shadow: draw the outline in CanvasText
+     on both fills. */
+  @media (forced-colors: active) {
+    .Callout-module__callout--RThis {
+      outline: var(--stroke-default) solid CanvasText;
+      outline-offset: calc(-1 * var(--stroke-default));
+    }
+  }
+
+  /* ── Stacked (the default, and Inline under 640) ─────────────────────────
+     Icon, text and close top-aligned on the 20px first line. The content is
+     one wrapping row (utility classes): the text takes the whole first line,
+     so the actions wrap under it, 12 apart. */
+  .Callout-module__body--u2lGm {
+    align-items: flex-start;
+    padding-block: var(--spacing-16);
+  }
+
+  .Callout-module__icon--TTLIZ {
+    flex: none;
+    inline-size: var(--_slot);
+    block-size: var(--_slot);
+    color: var(--callout-icon);
+    font-size: var(--_slot);
+  }
+
+  /* The content fills the row and may shrink below its longest word. */
+  .Callout-module__content--XQUrR {
+    min-inline-size: 0;
+  }
+
+  .Callout-module__text--aBNgQ {
+    flex: 1 1 100%;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* .callout lifts the margin over the button's own reset (one class each,
+     and Button's stylesheet may load later). */
+  .Callout-module__callout--RThis .Callout-module__close--2qOHT {
+    flex: none;
+    margin: var(--_close-overhang);
+  }
+
+  /* ── Inline, from 640px: actions on the right, everything centred ─────────
+     The callout fills its container (full-width), so its own width is the
+     container's. Only Inline measures itself: inline-size containment gives
+     the callout no intrinsic width, so an Inline callout needs a parent with
+     a width (a page column, a panel), not a shrink-to-fit popover. Stacked
+     keeps a width there: its copy and actions on one line, up to the space
+     available. Container queries can't read custom
+     properties: 640 is Figma's "Inline in containers at least 640 wide". */
+  .Callout-module__callout--RThis[data-layout="inline"] {
+    /* Under this, long actions move under the text instead of squeezing it. */
+    --_inline-text-min: 240px;
+
+    container: callout / inline-size;
+  }
+
+  @container callout (min-inline-size: 640px) {
+    .Callout-module__callout--RThis[data-layout="inline"] .Callout-module__body--u2lGm {
+      align-items: center;
+      padding-block: var(--spacing-12);
+    }
+
+    /* The text gives up the whole line, so the actions join it on the
+       right; under --_inline-text-min they wrap below as in Stacked. */
+    .Callout-module__callout--RThis[data-layout="inline"] .Callout-module__text--aBNgQ {
+      flex: 1 1 var(--_inline-text-min);
+    }
+
+    /* Hugs its buttons: the row never wraps beside the text. */
+    .Callout-module__callout--RThis[data-layout="inline"] .Callout-module__actions--p7LIZ {
+      flex: none;
+    }
+  }
+}
+
+/**
+ * Do not edit directly, this file was auto-generated
+ * by tokens/build.mjs from tokens/input/components/callout/.
+ *
+ * Imported by the callout component — not part of index.css.
+ */
+
+@layer components {
+[data-callout-color="accent"] {
+  --callout-surface: var(--background-accent-subtle);
+  --callout-border: var(--border-accent-subtle);
+  --callout-icon: var(--icon-accent);
+}
+
+[data-callout-color="danger"] {
+  --callout-surface: var(--background-danger-subtle);
+  --callout-border: var(--border-danger-subtle);
+  --callout-icon: var(--icon-danger);
+}
+
+[data-callout-color="info"] {
+  --callout-surface: var(--background-info-subtle);
+  --callout-border: var(--background-info-alpha-30);
+  --callout-icon: var(--icon-info);
+}
+
+[data-callout-color="neutral"] {
+  --callout-surface: var(--background-subtle-subtle);
+  --callout-border: var(--border-default);
+  --callout-icon: var(--icon-secondary);
+}
+
+[data-callout-color="success"] {
+  --callout-surface: var(--background-success-subtle);
+  --callout-border: var(--border-success-subtle);
+  --callout-icon: var(--icon-success);
+}
+
+[data-callout-color="warning"] {
+  --callout-surface: var(--background-warning-subtle);
+  --callout-border: var(--border-warning-subtle);
+  --callout-icon: var(--icon-warning);
+}
+}
+
+@layer components {
   /* What the styleguide classes can't say. Layout, gaps, paddings and margin
      resets are utility classes in the TSX (flex, gap-*, p-*, m-0); utilities
      sit in a later layer and win over this file, so nothing here repeats a

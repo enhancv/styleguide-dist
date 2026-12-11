@@ -42,6 +42,8 @@ export { Card } from "./Atoms/Card/Card";
 export type { CardProps, CardElement, CardVariant, CardPadding, CardBorderWidth, } from "./Atoms/Card/Card";
 export { Toast } from "./Atoms/Toast/Toast";
 export type { ToastProps, ToastType, ToastAction } from "./Atoms/Toast/Toast";
+export { Callout } from "./Atoms/Callout/Callout";
+export type { CalloutProps, CalloutType, CalloutFill, CalloutLayout, CalloutTitleElement, CalloutAction, CalloutLink, } from "./Atoms/Callout/Callout";
 export { Checkbox } from "./Atoms/Checkbox/Checkbox";
 export type { CheckboxProps } from "./Atoms/Checkbox/Checkbox";
 export { CheckboxGroup } from "./Atoms/Checkbox/CheckboxGroup";
